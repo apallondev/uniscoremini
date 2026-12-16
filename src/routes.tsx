@@ -1,0 +1,25 @@
+import { createBrowserRouter } from "react-router-dom";
+import Landing from "./pages/landing/Landing";
+import UserLayout from "./layouts/UserLayout";
+import UserDashboard from "./pages/user/UserDashboard";
+import Login from "./auth/Login";
+import Register from "./auth/Register";
+import NotFound from "./pages/NotFound";
+import AdminLayout from "./layouts/AdminLayout";
+import AdminDashboard from "./pages/admin/AdminDashboard";
+
+
+export const router = createBrowserRouter([
+    { path: '/', element: <Landing /> },
+    { path: 'login', element: <Login /> },
+    { path: 'login', element: <Register /> },
+    {
+        path: 'user', element: <UserLayout />,
+        children: [{ path: 'dashboard', element: <UserDashboard /> }]
+    },
+    {
+        path: 'admin', element: <AdminLayout />,
+        children: [{ path: 'dashboard', element: <AdminDashboard /> }]
+    },
+    { path: '*', element: <NotFound /> }
+])
