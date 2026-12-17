@@ -1,1 +1,36 @@
-@import 'tailwindcss'
+@import 'tailwindcss';
+
+@theme {
+    --color-bgPrimary: #1f5a46;
+}
+
+:root {
+    --bg: #f3f5f0;
+    --ink: #16241e;
+
+    --gold: #f2b632;
+    --danger: #b83a25;
+    --card: #ffffff;
+    --line: #dfe5da;
+    --muted: #46564d;
+    --muted-2: #5b6b63;
+    --field-border: #b9c4bb;
+    --font-body: 'Manrope', sans-serif;
+    --font-heading: 'Unbounded', sans-serif;
+}
+
+
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+span {
+    font-family: var(--font-heading);
+}

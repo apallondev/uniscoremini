@@ -12,7 +12,7 @@ import AdminDashboard from "./pages/admin/AdminDashboard";
 export const router = createBrowserRouter([
     { path: '/', element: <Landing /> },
     { path: 'login', element: <Login /> },
-    { path: 'login', element: <Register /> },
+    { path: 'register', element: <Register /> },
     {
         path: 'user', element: <UserLayout />,
         children: [{ path: 'dashboard', element: <UserDashboard /> }]
