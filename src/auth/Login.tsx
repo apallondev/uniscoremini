@@ -1,7 +1,13 @@
 import AuthShell from "./AuthShell"
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 
 function Login() {
+  const navigate = useNavigate()
+
+  const handleClick = () => {
+    navigate('/user/dashboard')
+  }
+
   return (
     <>
       <AuthShell
@@ -36,7 +42,7 @@ function Login() {
               </label>
             </div>
             <div>
-              <button type="submit" className="w-full p-3 bg-bgPrimary text-white rounded-2xl">
+              <button onClick={handleClick} type="submit" className="w-full p-3 bg-bgPrimary text-white rounded-2xl">
                 Kirish
               </button>
             </div>
