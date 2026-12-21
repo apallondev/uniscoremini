@@ -7,3 +7,13 @@ export type User = {
     role: 'admin' | 'moderator' | 'user'
 }
 
+export type LoginBody = { username: string, password: string }
+
+export type Loginresponse = User & { accessToken: string, refreshToken: string }
+
+export type UsersResponse = {
+    user: User,
+    total: number,
+    skip: number,
+    limit: number
+}
