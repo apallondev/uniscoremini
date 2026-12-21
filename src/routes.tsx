@@ -7,6 +7,8 @@ import Register from "./auth/Register";
 import NotFound from "./pages/NotFound";
 import AdminLayout from "./layouts/AdminLayout";
 import AdminDashboard from "./pages/admin/AdminDashboard";
+import UsersReyting from "./pages/user/UsersReyting";
+import UserProfile from "./pages/user/UserProfile";
 
 
 export const router = createBrowserRouter([
@@ -15,11 +17,17 @@ export const router = createBrowserRouter([
     { path: 'register', element: <Register /> },
     {
         path: 'user', element: <UserLayout />,
-        children: [{ path: 'dashboard', element: <UserDashboard /> }]
+        children: [
+            { path: 'dashboard', element: <UserDashboard /> },
+            { path: 'reyting', element: <UsersReyting /> },
+            { path: 'profile', element: <UserProfile /> },
+
+        ]
     },
     {
         path: 'admin', element: <AdminLayout />,
-        children: [{ path: 'dashboard', element: <AdminDashboard /> }]
+        children: [
+            { path: 'dashboard', element: <AdminDashboard /> }]
     },
     { path: '*', element: <NotFound /> }
 ])
