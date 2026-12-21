@@ -9,6 +9,7 @@ import AdminLayout from "./layouts/AdminLayout";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import UsersReyting from "./pages/user/UsersReyting";
 import UserProfile from "./pages/user/UserProfile";
+import AdminUser from "./pages/admin/AdminUser";
 
 
 export const router = createBrowserRouter([
@@ -27,7 +28,9 @@ export const router = createBrowserRouter([
     {
         path: 'admin', element: <AdminLayout />,
         children: [
-            { path: 'dashboard', element: <AdminDashboard /> }]
+            { path: 'dashboard', element: <AdminDashboard /> },
+            { path: 'users', element: <AdminUser /> }
+        ]
     },
     { path: '*', element: <NotFound /> }
 ])
