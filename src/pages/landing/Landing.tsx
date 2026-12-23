@@ -1,15 +1,18 @@
-import { baseURL } from "../../libs/config"
+import CallToAction from "./sections/CallToAction"
+import Events from "./sections/Events"
+import Hero from "./sections/Hero"
+import HowItWorks from "./sections/HowItWorks"
 
-fetch(`${baseURL}/users`)
-  .then(res => res.json())
-  .then(console.log)
 
 
 function Landing() {
   return (
-    <div>
-      landing
-    </div>
+    <main className="w-full min-h-screen flex flex-col ">
+      <Hero />
+      <HowItWorks />
+      <Events />
+      <CallToAction />
+    </main>
   )
 }
 
