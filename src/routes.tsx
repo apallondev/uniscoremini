@@ -10,6 +10,7 @@ import AdminDashboard from "./pages/admin/AdminDashboard";
 import UsersReyting from "./pages/user/UsersReyting";
 import UserProfile from "./pages/user/UserProfile";
 import AdminUser from "./pages/admin/AdminUser";
+import { ProtectedRoute } from "./components/ProtectedRoute";
 
 
 export const router = createBrowserRouter([
@@ -17,19 +18,30 @@ export const router = createBrowserRouter([
     { path: 'login', element: <Login /> },
     { path: 'register', element: <Register /> },
     {
-        path: 'user', element: <UserLayout />,
+        element: <ProtectedRoute role='user' />,
         children: [
-            { path: 'dashboard', element: <UserDashboard /> },
-            { path: 'reyting', element: <UsersReyting /> },
-            { path: 'profile', element: <UserProfile /> },
 
+            {
+                path: 'user', element: <UserLayout />,
+                children: [
+                    { path: 'dashboard', element: <UserDashboard /> },
+                    { path: 'reyting', element: <UsersReyting /> },
+                    { path: 'profile', element: <UserProfile /> },
+
+                ]
+            },
         ]
     },
     {
-        path: 'admin', element: <AdminLayout />,
+        element: <ProtectedRoute role='admin' />,
         children: [
-            { path: 'dashboard', element: <AdminDashboard /> },
-            { path: 'users', element: <AdminUser /> }
+            {
+                path: 'admin', element: <AdminLayout />,
+                children: [
+                    { path: 'dashboard', element: <AdminDashboard /> },
+                    { path: 'users', element: <AdminUser /> }
+                ]
+            }
         ]
     },
     { path: '*', element: <NotFound /> }
