@@ -1,6 +1,6 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
 import { baseQuery } from './baseQuery'
-import type { User, UsersResponse } from "../features/users/types";
+import type { UpdateUser, User, UsersResponse } from "../features/users/types";
 
 
 
@@ -19,10 +19,19 @@ export const userApi = createApi({
         getUserById: build.query<User, number>({
             query: (id) => ({
                 url: `/users/${id}`
+            }),
+            providesTags: ['User']
+        }),
+        updateUser: build.mutation<User, UpdateUser>({
+            query: ({ id, ...body }) => ({
+                url: `/users/${id}`,
+                method: 'PUT',
+                body
+
             })
         })
 
     })
 })
 
-export const { useGetUsersQuery, useLazyGetUserByIdQuery } = userApi
+export const { useGetUsersQuery, useLazyGetUserByIdQuery, useUpdateUserMutation } = userApi

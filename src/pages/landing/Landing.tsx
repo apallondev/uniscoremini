@@ -1,9 +1,7 @@
-import { useSelector } from "react-redux"
 import CallToAction from "./sections/CallToAction"
 import Events from "./sections/Events"
 import Hero from "./sections/Hero"
 import HowItWorks from "./sections/HowItWorks"
-import type { Rootstate } from "@/app/store"
 
 
 

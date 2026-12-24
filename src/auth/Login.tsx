@@ -39,8 +39,7 @@ function Login() {
 
 
       dispatch(setUser({ token: res.accessToken, user }))
-
-      navigate(user.role === 'admin' ? '/admin/dashboard' : '/user/dashboard')
+      navigate(user.role === 'admin' ? '/admin/users' : '/user/dashboard')
 
 
     }

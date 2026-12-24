@@ -44,3 +44,11 @@ export const howWorks: HowWorks[] = [
     { id: 2, title: "Universitetingizni tanlang", descp: "Profilingizga o'qiydigan universitetni biriktiring." },
     { id: 3, title: "Ball to'plang", descp: "Savollarga to'g'ri javob bering, har bir ball universitetingizga yoziladi." }
 ]
+
+export type UpdateUser = {
+    id: number
+    username?: string
+    firstName?: string 
+    lastName?: string 
+    email?: string 
+}
