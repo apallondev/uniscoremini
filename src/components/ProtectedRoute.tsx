@@ -14,10 +14,9 @@ export function ProtectedRoute({ role }: Role) {
     if (!token) return <Navigate to={'/login'} replace />
 
     if (role && user?.role !== role) {
-        return <Navigate to={user?.role === 'admin' ? '/admin/dashboard' : '/user/dashboard'} replace/>
-}
+        return <Navigate to={user?.role === 'admin' ? '/admin/users' : '/user/dashboard'} replace />
+    }
 
-
-return <Outlet />
+    return <Outlet />
 
 }

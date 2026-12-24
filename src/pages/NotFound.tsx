@@ -1,8 +1,8 @@
 
 function NotFound() {
     return (
-        <div>
-notfound
+        <div className="min-h-screen flex items-center justify-center">
+            <h1 className="text-5xl">Not Found bro</h1>
         </div>
     )
 }
